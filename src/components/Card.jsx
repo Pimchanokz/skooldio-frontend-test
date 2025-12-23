@@ -8,20 +8,21 @@ import { FaUser } from "react-icons/fa";
 
 const formatNumber = (n) => new Intl.NumberFormat('th-TH').format(Math.round(n));
 
+export default function Card({ program, activeIndex, onRoundChange }) {
 
-export default function Card({ item }) {
-    if (!item) return null;
+    if (!program) return null;
 
     return (
         <div className="card-container">
+
             <div className="card-header ">
                 <div className="logo-wrap">
-                    <img src={item.logo} alt="logo" />
+                    <img src={program.logo} alt="logo" />
                 </div>
                 <div className="title">
-                    <div className="faculty">{item.faculty.name}</div>
-                    <h1>{item.name}</h1>
-                    <div className="dept">{item.faculty.university.name}</div>
+                    <div className="faculty">{program.facultyName}</div>
+                    <h1>{program.name}</h1>
+                    <div className="dept">{program.universityName}</div>
                 </div>
                 <div className="fav">❤</div>
             </div>
@@ -31,9 +32,16 @@ export default function Card({ item }) {
             <div className="rounds ">
                 <div className="rounds-label">รอบที่เปิด</div>
                 <div className="rounds-dots">
-                    {item.roundSeats.map((s, i) => (
-                        <RoundDot key={i} idx={i} seats={s} activeIndex={3} />
+                    {program.rounds.map((s, i) => (
+                        <RoundDot
+                            key={i}
+                            idx={i}
+                            seats={s}
+                            activeIndex={activeIndex}
+                            onClick={onRoundChange}
+                        />
                     ))}
+
                 </div>
             </div>
 
@@ -60,11 +68,11 @@ export default function Card({ item }) {
             </div>
 
             <div className="stats ">
-                <ScoreStat label="คะแนนต่ำสุด 62" value={item.score ? formatNumber(item.score.min) : '-'} />
+                <ScoreStat label="คะแนนต่ำสุด 62" value={program.scoreStat ? formatNumber(program.scoreStat.lowest) : '-'} />
                 <div className="divider" />
-                <ScoreStat label="คะแนนเฉลี่ย 62" value={item.score ? formatNumber(item.score.avg || 0) : '-'} />
+                <ScoreStat label="คะแนนเฉลี่ย 62" value={program.scoreStat ? formatNumber(program.scoreStat.average || 0) : '-'} />
                 <div className="divider" />
-                <ScoreStat label="คะแนนสูงสุด 62" value={item.score ? formatNumber(item.score.max) : '-'} />
+                <ScoreStat label="คะแนนสูงสุด 62" value={program.scoreStat ? formatNumber(program.scoreStat.highest) : '-'} />
             </div>
 
             <hr />
@@ -76,7 +84,7 @@ export default function Card({ item }) {
             <div className="footer">
                 <div className="likes">
                     <FaUser color="#9b9b9b" style={{ marginRight: 6 }} />
-                    {item.likes} คนที่สนใจ
+                    {program.likes} คนที่สนใจ
                 </div>
                 <img src={SharedButton} alt="share" />
             </div>
